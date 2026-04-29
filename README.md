@@ -1,52 +1,66 @@
-# ⏰ Cron Builder — Skill for Claude Code
+# ⏰ Cron Builder + Daily Briefing Agent — Skill for Claude Code
 
-A skill that turns plain language schedules into **cron expressions and ready-to-paste `crons.json` entries** for Claude Code scheduled tasks.
+Two skills in one:
 
-No more googling cron syntax. Just describe when you want something to run.
+1. **Cron Builder** — turns plain language into cron expressions + ready-to-paste `crons.json` entries
+2. **Daily Briefing Agent** — searches the web, compiles the top stories, and saves a PDF report automatically on a schedule
 
 ---
 
 ## What it does
 
+### Cron Builder
+
 **Input:** "Every Tuesday and Thursday at 7pm Berlin time"
 
 **Output:**
-
-Plain English confirmation:
-> Runs every Tuesday and Thursday at 19:00 Berlin time (UTC+1/+2 with DST).
-
-Cron expression:
-```
-0 19 * * 2,4
-```
-
-Ready-to-paste `crons.json` entry:
-```json
-{
-  "id": "scrape-tue-thu-evening",
-  "name": "Scrape — Tuesday & Thursday 7pm",
-  "cron": "0 19 * * 2,4",
-  "tz": "Europe/Berlin",
-  "enabled": true
-}
-```
+- ✅ Plain English confirmation (incl. DST note)
+- ✅ Cron expression: `0 19 * * 2,4`
+- ✅ Ready-to-paste `crons.json` entry
+- ✅ Claude Code `ScheduleWakeup` task format
 
 ---
 
-## Features
+### Daily Briefing Agent
 
-- ✅ Plain language → cron expression
-- ✅ Explain any existing cron expression in plain English
-- ✅ Timezone-aware (always asks if ambiguous)
-- ✅ DST warnings for time-sensitive schedules
-- ✅ `crons.json` entries — copy-paste ready
-- ✅ Claude Code `ScheduleWakeup` format output
-- ✅ Validates impossible expressions (e.g. Feb 31st)
-- ✅ Warns about high-frequency jobs
+**Input:** "Give me a daily AI news report every morning at 7am"
+
+**What happens:**
+1. Searches the web for the latest AI news, model releases, funding, research papers, and tool launches from the last 24 hours
+2. Compiles everything into a structured briefing
+3. Saves it as a PDF file to your Documents folder
+4. Sets up the cron schedule so it runs automatically every morning
+
+**Example output (PDF):**
+```
+DAILY BRIEFING — 2026-04-29 — AI News
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔥 Top Stories
+1. OpenAI releases GPT-5 with multimodal reasoning...
+2. Google DeepMind announces Gemini 3 Ultra...
+
+🤖 New Models & Tools
+- Mistral Large 3: open-weights, 70B params, MIT license
+
+💰 Funding & Business
+- Anthropic raises $3B Series E at $18B valuation
+
+📊 Stats & Numbers
+- AI job postings up 34% vs last month
+
+🔬 Research Highlights
+- Stanford paper: LLMs can now self-correct reasoning errors...
+```
+
+**Supported report types:**
+- 🤖 AI News (default)
+- 📺 YouTube channel stats
+- 📈 Any custom topic or niche
 
 ---
 
-## Install in Claude Code
+## Install
 
 ### Option A — Project skill
 
@@ -56,21 +70,36 @@ curl -o .claude/skills/cron-builder/SKILL.md \
   https://raw.githubusercontent.com/MediaAI-AT/cron-skill/main/skill/SKILL.md
 ```
 
-Claude Code auto-detects the skill. Trigger it by mentioning scheduling, crons, or recurring tasks.
-
 ### Option B — Global skill (all projects)
 
 ```bash
-# Windows
-mkdir -p "$env:APPDATA\Claude\skills\cron-builder"
-curl -o "$env:APPDATA\Claude\skills\cron-builder\SKILL.md" `
-  https://raw.githubusercontent.com/MediaAI-AT/cron-skill/main/skill/SKILL.md
-
 # Mac / Linux
 mkdir -p ~/.claude/skills/cron-builder
 curl -o ~/.claude/skills/cron-builder/SKILL.md \
   https://raw.githubusercontent.com/MediaAI-AT/cron-skill/main/skill/SKILL.md
 ```
+
+```powershell
+# Windows (PowerShell)
+mkdir -p "$env:APPDATA\Claude\skills\cron-builder"
+curl -o "$env:APPDATA\Claude\skills\cron-builder\SKILL.md" `
+  https://raw.githubusercontent.com/MediaAI-AT/cron-skill/main/skill/SKILL.md
+```
+
+Restart Claude Code after installing. No Cowork needed.
+
+---
+
+## How to use
+
+Just describe what you want in plain language:
+
+| You say | Skill does |
+|---------|-----------|
+| "Daily AI briefing at 7am" | Full pipeline: research → PDF → cron setup |
+| "Every Monday at 9am Vienna time" | Cron expression + crons.json entry |
+| "Weekly YouTube stats report on Sundays" | Research → PDF → Sunday cron |
+| "What does `*/30 9-17 * * 1-5` mean?" | Plain English explanation |
 
 ---
 
@@ -88,18 +117,11 @@ curl -o ~/.claude/skills/cron-builder/SKILL.md \
 
 | Expression | Meaning |
 |-----------|---------|
+| `0 7 * * *` | Every day at 7:00 |
 | `0 9 * * 1-5` | Weekdays at 9:00 |
 | `*/15 * * * *` | Every 15 minutes |
 | `0 0 1 * *` | 1st of month at midnight |
-| `30 8 * * 1` | Every Monday at 8:30 |
-| `0 */2 * * *` | Every 2 hours |
-| `0 9,18 * * *` | 9am and 6pm daily |
-
----
-
-## Works best with
-
-- **[CineFlow Studio Standalone](https://github.com/MediaAI-AT/cineflow-studio-standalone)** — schedule recurring video production runs
+| `0 20 * * 0` | Every Sunday at 8pm |
 
 ---
 
@@ -108,7 +130,7 @@ curl -o ~/.claude/skills/cron-builder/SKILL.md \
 ```
 cron-skill/
 ├── skill/
-│   └── SKILL.md         ← Claude Code version (auto-triggers on scheduling requests)
+│   └── SKILL.md    ← install this into Claude Code
 └── README.md
 ```
 
