@@ -1,17 +1,17 @@
 ---
 name: cron-builder
-description: Build, explain, and manage cron jobs. Trigger this skill whenever the user mentions scheduling, cron expressions, recurring tasks, automation timers, or wants to run something at a specific time or interval. Also trigger for phrases like "every day at", "every Monday", "schedule this", "run this weekly", "set up a cron", "add to crons.json", "cron tab", or any request involving time-based automation. Generates RUBRIC-compatible crons.json entries and Claude Code scheduled tasks.
+description: Build, explain, and manage cron jobs. Trigger this skill whenever the user mentions scheduling, cron expressions, recurring tasks, automation timers, or wants to run something at a specific time or interval. Also trigger for phrases like "every day at", "every Monday", "schedule this", "run this weekly", "set up a cron", "add to crons.json", "cron tab", or any request involving time-based automation. Generates crons.json entries and Claude Code scheduled tasks.
 ---
 
 # Cron Builder Skill
 
-Create, explain, and manage cron jobs. Supports plain language → cron expression conversion, RUBRIC crons.json generation, and Claude Code scheduled tasks.
+Create, explain, and manage cron jobs. Supports plain language → cron expression conversion and Claude Code scheduled tasks.
 
 ## What this skill does
 
 1. **Plain language → cron expression** — "every weekday at 9am Vienna time" → `0 9 * * 1-5` with `tz: "Europe/Vienna"`
 2. **Explain existing crons** — paste any cron expression, get a plain-language description
-3. **Generate crons.json entries** — RUBRIC Crons tab ready
+3. **Generate crons.json entries** — copy-paste ready
 4. **Generate Claude Code scheduled tasks** — for use with the `ScheduleWakeup` tool
 5. **Validate & debug** — catch impossible expressions, warn about edge cases
 
@@ -50,7 +50,7 @@ Create, explain, and manage cron jobs. Supports plain language → cron expressi
 
 ## Output formats
 
-### 1. RUBRIC crons.json entry
+### 1. crons.json entry
 
 ```json
 {
@@ -84,20 +84,6 @@ Prompt: [what Claude should do when it wakes up]
 5. **Warn about high-frequency jobs** — anything running more often than every 5 minutes should include a cost/load note.
 6. **For multiple jobs** — output a complete `crons` array, not individual entries.
 7. **DST awareness** — mention daylight saving time shifts if the timezone observes DST and the schedule is time-sensitive.
-
----
-
-## How to add to RUBRIC Crons tab
-
-After generating the crons.json entry:
-
-```
-Add this to: Rubric/crons/data/crons.json
-— inside the "crons": [...] array
-— restart RUBRIC if already running
-```
-
-Or if the user has a custom cronPaths in their crons config.json, point them there.
 
 ---
 

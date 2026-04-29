@@ -1,6 +1,6 @@
-# ⏰ Cron Builder — Skill for RUBRIC & Claude Code
+# ⏰ Cron Builder — Skill for Claude Code
 
-A skill that turns plain language schedules into **cron expressions and ready-to-paste `crons.json` entries** for the RUBRIC Crons tab and Claude Code scheduled tasks.
+A skill that turns plain language schedules into **cron expressions and ready-to-paste `crons.json` entries** for Claude Code scheduled tasks.
 
 No more googling cron syntax. Just describe when you want something to run.
 
@@ -31,8 +31,6 @@ Ready-to-paste `crons.json` entry:
 }
 ```
 
-Plus instructions to drop it into RUBRIC's `crons/data/crons.json`.
-
 ---
 
 ## Features
@@ -41,7 +39,7 @@ Plus instructions to drop it into RUBRIC's `crons/data/crons.json`.
 - ✅ Explain any existing cron expression in plain English
 - ✅ Timezone-aware (always asks if ambiguous)
 - ✅ DST warnings for time-sensitive schedules
-- ✅ RUBRIC `crons.json` entries — copy-paste ready
+- ✅ `crons.json` entries — copy-paste ready
 - ✅ Claude Code `ScheduleWakeup` format output
 - ✅ Validates impossible expressions (e.g. Feb 31st)
 - ✅ Warns about high-frequency jobs
@@ -65,7 +63,7 @@ Claude Code auto-detects the skill. Trigger it by mentioning scheduling, crons, 
 ```bash
 # Windows
 mkdir -p "$env:APPDATA\Claude\skills\cron-builder"
-curl -o "$env:APPDATA\Claude\skills\cron-builder\SKILL.md" \
+curl -o "$env:APPDATA\Claude\skills\cron-builder\SKILL.md" `
   https://raw.githubusercontent.com/MediaAI-AT/cron-skill/main/skill/SKILL.md
 
 # Mac / Linux
@@ -73,40 +71,6 @@ mkdir -p ~/.claude/skills/cron-builder
 curl -o ~/.claude/skills/cron-builder/SKILL.md \
   https://raw.githubusercontent.com/MediaAI-AT/cron-skill/main/skill/SKILL.md
 ```
-
----
-
-## Install in RUBRIC Skill Hub
-
-The Skill Hub version appears as a card in the **Project Management** category.
-
-### Step 1 — Copy the skill file
-
-```bash
-mkdir -p <your-rubric-dir>/skill-hub/skills/project-management
-
-curl -o <your-rubric-dir>/skill-hub/skills/project-management/pm-cron-builder.md \
-  https://raw.githubusercontent.com/MediaAI-AT/cron-skill/main/skill/skill-hub.md
-```
-
-Replace `<your-rubric-dir>` with your RUBRIC path (e.g. `C:/Users/you/Documents/Rubric`).
-
-### Step 2 — Restart RUBRIC
-
-```bash
-cd <your-rubric-dir>/scaffold
-node server.js
-```
-
-The skill appears automatically under **Project Management** in the Skill Hub sidebar.
-
-### Step 3 — Use it
-
-1. Open RUBRIC → **Skill Hub** tab
-2. Click **Project Management** in the sidebar
-3. Click **Cron Builder**
-4. Describe your schedule in plain English
-5. Click **Run with Claude** → get your cron expression + crons.json entry
 
 ---
 
@@ -135,7 +99,6 @@ The skill appears automatically under **Project Management** in the Skill Hub si
 
 ## Works best with
 
-- **[RUBRIC Console](https://github.com/robonuggets/rubric)** — the Crons tab reads directly from `crons.json`
 - **[CineFlow Studio Standalone](https://github.com/MediaAI-AT/cineflow-studio-standalone)** — schedule recurring video production runs
 
 ---
@@ -145,11 +108,10 @@ The skill appears automatically under **Project Management** in the Skill Hub si
 ```
 cron-skill/
 ├── skill/
-│   ├── SKILL.md         ← Claude Code version (auto-triggers on scheduling requests)
-│   └── skill-hub.md     ← RUBRIC Skill Hub card version
+│   └── SKILL.md         ← Claude Code version (auto-triggers on scheduling requests)
 └── README.md
 ```
 
 ---
 
-Built by [Media AI](https://github.com/MediaAI-AT) · Works with RUBRIC · Free to use
+Built by [Media AI](https://github.com/MediaAI-AT) · Free to use
